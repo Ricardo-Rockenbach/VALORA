@@ -4,6 +4,10 @@ import { Link, useParams } from 'react-router-dom'
 import { Laptop, Printer, Server, Monitor, Computer, ClipboardList, History, Pencil, Plus } from 'lucide-react'
 
 import Sidebar from '../componentes/sidebar'
+import InformacaoSaude from '../componentes/infoSaude'
+
+//Grafico pontuacao saude
+import GraficoPontuacaoSaude from '../componentes/graficos/pontuacao-saude'
 
 import { listarEquipamentos } from '../servicos/equipamentoServico'
 import { listarSetores } from '../servicos/setorServico'
@@ -14,6 +18,20 @@ import { calcularSaudeEquipamento } from '../servicos/pontuacaoServico'
 
 import './css/Home.css'
 import './css/EquipamentoDetalhes.css'
+
+const textoScoreSaude = `O Score de Saúde representa a condição do equipamento com base em seu histórico de manutenções, trocas de peças e atualizações. A pontuação inicial é de 100 pontos, sendo ajustada de acordo com o tipo, a prioridade e o status de cada ação registrada.
+
+Manutenções corretivas com status “Aberto” resultam em descontos de 10, 20 ou 30 pontos, conforme as prioridades baixa, média ou alta, respectivamente. Quando estão em andamento, aplica-se 60% do desconto original. Após a conclusão, mantém-se 20% desse desconto, a fim de refletir o histórico da falha no equipamento.
+
+Trocas de peças com status “Aberto” resultam em descontos de 5, 9 ou 14 pontos, seguindo a mesma ordem de prioridades. Quando estão em andamento, aplica-se 60% do desconto original. Após a conclusão, é concedido um bônus de 5 pontos.
+
+Manutenções preventivas e atualizações com status “Aberto” não alteram a pontuação. Quando estão em andamento, acrescentam 2 e 1 ponto, respectivamente. Após a conclusão, os bônus passam a ser de 6 e 3 pontos, respectivamente.
+
+Registros sem prioridade definida são classificados como de prioridade média, enquanto aqueles com status ausente ou desconhecido são considerados abertos. Manutenções corretivas e trocas de peças com status “Em análise” ou “Aguardando peça” mantêm a aplicação integral do desconto correspondente.
+
+A soma dos bônus é limitada a 15 pontos, e a pontuação final do Score de Saúde permanece dentro do intervalo de 0 a 100 pontos.`
+
+
 
 function InfoItem({ titulo, valor }) {
   return (
@@ -314,6 +332,7 @@ export default function EquipamentoDetalhes() {
             </Link>
 
         </div>
+
         </div>
 
         {/* Identificação principal */}
@@ -422,7 +441,15 @@ export default function EquipamentoDetalhes() {
           <div className="det-saude-cabecalho">
             <div>
               <span className="det-sobretitulo">ACOMPANHAMENTO DO ATIVO</span>
-              <h2>Saúde do equipamento</h2>
+
+              <div className="det-saude-titulo-com-info">
+                <h2>Saúde do equipamento</h2>
+
+                <InformacaoSaude
+                  rotulo="Como funciona o Score de Saúde"
+                  texto={textoScoreSaude}
+                />
+              </div>
             </div>
           </div>
 
@@ -465,12 +492,7 @@ export default function EquipamentoDetalhes() {
               <section className={`det-score-painel ${classeClassificacaoSaude(resumoScore.classificacao)}`}>
                 <div className="det-score-cabecalho">
                   <div>
-                    <span className="det-score-sobretitulo">INDICADOR CALCULADO</span>
                     <h3>Pontuação de saúde</h3>
-                    <p>
-                      O resultado considera os impactos das manutenções registradas
-                      para este equipamento.
-                    </p>
                   </div>
                   <span className="det-score-classificacao">
                     {resumoScore.classificacao}
@@ -478,16 +500,11 @@ export default function EquipamentoDetalhes() {
                 </div>
 
                 <div className="det-score-corpo">
-                  <div
-                    className="det-score-circulo"
-                    style={{ '--score-percentual': `${resumoScore.pontuacao}%` }}
-                    role="img"
-                    aria-label={`Pontuação ${resumoScore.pontuacao} de 100: ${resumoScore.classificacao}`}
-                  >
-                    <div>
-                      <strong>{resumoScore.pontuacao}</strong>
-                      <span>/ 100</span>
-                    </div>
+                  <div className="det-score-grafico">
+                    <GraficoPontuacaoSaude
+                      dados={resumoScore}
+                      titulo="Pontuação de saúde"
+                    />
                   </div>
 
                   <div className="det-score-resumo">
@@ -502,20 +519,6 @@ export default function EquipamentoDetalhes() {
                     <div className="det-score-metrica negativo">
                       <span>Penalizações acumuladas</span>
                       <strong>{formatarPontos(-resumoScore.pontosNegativos)}</strong>
-                    </div>
-                    <div className="det-score-formula">
-                      <span>Fórmula utilizada</span>
-                      <strong>
-                        100 + {Number(resumoScore.pontosPositivos).toLocaleString('pt-BR')}
-                        {' - '}
-                        {Number(resumoScore.pontosNegativos).toLocaleString('pt-BR')}
-                        {' = '}
-                        {pontuacaoAntesDosLimites.toLocaleString('pt-BR')} pontos
-                      </strong>
-                      <small>
-                        Após arredondamento e aplicação dos limites de 0 a 100, o Score final é {resumoScore.pontuacao}.
-                        O bônus positivo acumulado é limitado a 15 pontos.
-                      </small>
                     </div>
                   </div>
                 </div>
@@ -533,9 +536,8 @@ export default function EquipamentoDetalhes() {
                 <div className="det-score-detalhamento-cabecalho">
                   <div>
                     <h3>Como cada manutenção afetou a saúde</h3>
-                    <p>Impacto individual calculado conforme tipo, prioridade e situação.</p>
                   </div>
-                  <span>{resumoScore.totalManutencoes} registros</span>
+                  <span className='det-score-total-registros'>{resumoScore.totalManutencoes} registros</span>
                 </div>
 
                 {resumoScore.detalhamento.length === 0 ? (
@@ -573,38 +575,6 @@ export default function EquipamentoDetalhes() {
                   </div>
                 )}
               </section>
-
-              <details className="det-score-regras">
-                <summary>Consultar regras e pesos utilizados no cálculo</summary>
-                <div className="det-score-regras-grade">
-                  <article>
-                    <strong>Manutenção corretiva</strong>
-                    <p>Aberta: -10 / -20 / -30 pontos conforme prioridade baixa, média ou alta.</p>
-                    <p>Em andamento: aplica 60% da penalização. Concluída: mantém 20% como histórico da falha.</p>
-                  </article>
-                  <article>
-                    <strong>Manutenção preventiva</strong>
-                    <p>Aberta: 0 ponto. Em andamento: +2 pontos. Concluída: +6 pontos.</p>
-                    <p>O bônus é aplicado quando a ação está em andamento ou concluída.</p>
-                  </article>
-                  <article>
-                    <strong>Troca de peça</strong>
-                    <p>Aberta: -5 / -9 / -14 pontos conforme prioridade baixa, média ou alta.</p>
-                    <p>Em andamento: aplica 60% da penalização. Concluída: +5 pontos.</p>
-                  </article>
-                  <article>
-                    <strong>Atualização</strong>
-                    <p>Aberta: 0 ponto. Em andamento: +1 ponto. Concluída: +3 pontos.</p>
-                  </article>
-                </div>
-                <p className="det-score-regras-observacao">
-                  O cálculo começa em 100 pontos. Os bônus positivos são limitados a 15 pontos
-                  no total, e o resultado final fica entre 0 e 100. Registros sem prioridade
-                  recebem prioridade média; status ausente ou desconhecido é tratado como aberto.
-                  “Em análise” e “Aguardando peça” mantêm a penalização integral nas ações corretivas
-                  e trocas pendentes.
-                </p>
-              </details>
 
               <div className="det-saude-resumo">
                 <div className="det-card det-saude-principal">
@@ -716,7 +686,6 @@ export default function EquipamentoDetalhes() {
               <div className="det-aba-cabecalho">
                 <div>
                   <h3>Manutenções registradas</h3>
-                  <p>Registros vinculados a este equipamento.</p>
                 </div>
 
                 <Link
@@ -755,10 +724,6 @@ export default function EquipamentoDetalhes() {
             <div className="det-card det-conteudo-aba">
               <h3>Vida útil do equipamento</h3>
 
-              <p>
-                Esta área permitirá acompanhar a estimativa de vida útil,
-                tempo de utilização e previsão de substituição do equipamento.
-              </p>
 
               <div className="det-vida-util-grade">
                 <div>

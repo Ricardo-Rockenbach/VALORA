@@ -49,17 +49,17 @@ export default function MenuExportacao({
       {aberto && (
         <div className="menu-exportacao-opcoes">
 
-          <button onClick={() => exportar('svg')}>
-            Exportar SVG
-          </button>
+        <button type="button" onClick={() => exportar('svg')}>
+          Exportar SVG
+        </button>
 
-          <button onClick={() => exportar('csv')}>
-            Exportar CSV
-          </button>
+        <button type="button" onClick={() => exportar('csv')}>
+          Exportar CSV
+        </button>
 
-          <button onClick={() => exportar('xlsx')}>
-            Exportar Excel
-          </button>
+        <button type="button" onClick={() => exportar('xlsx')}>
+          Exportar Excel
+        </button>
 
         </div>
       )}

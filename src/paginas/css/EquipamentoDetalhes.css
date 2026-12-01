@@ -165,7 +165,7 @@
 .det-card h3 {
   margin: 0 0 18px;
   color: #493528;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -209,7 +209,7 @@
 
 .det-patrimonio {
   color: #C84E00;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -224,14 +224,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  color: #8B7A6D;
-  font-size: 12px;
+  color: #493528;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .det-status {
   padding: 6px 12px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -240,7 +241,7 @@
   background: transparent;
   color: #39734A;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .det-status--manutencao {
@@ -299,8 +300,8 @@
 
 .det-info-item span,
 .det-indicador-futuro span {
-  color: #958477;
-  font-size: 11px;
+  color: #493528;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -338,7 +339,7 @@
 
 .det-sobretitulo {
   color: #C84E00;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -377,7 +378,7 @@
   color: #766354;
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   transition: 0.2s;
 }
@@ -412,12 +413,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-top: 3px solid #493528;
 }
 
 .det-card-legenda {
-  color: #958477;
-  font-size: 11px;
+  color: #493528;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .det-saude-situacao {
@@ -453,21 +454,21 @@
 
 .det-saude-principal p {
   margin: 10px 0 0;
-  color: #958477;
-  font-size: 10px;
+  color: #493528;
+  font-size: 15px;
   line-height: 1.5;
+  font-weight: 500;
 }
 
 .det-indicador {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-top: 3px solid #C84E00;
 }
 
 .det-indicador > span {
-  color: #8B7A6D;
-  font-size: 11px;
+  color: #493528;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -479,27 +480,12 @@
 }
 
 .det-indicador small {
-  color: #958477;
-  font-size: 10px;
+  color: #493528;;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-/* Cores individuais */
 
-.det-saude-resumo .det-indicador:nth-child(3) {
-  border-top-color: #D49A36;
-}
-
-.det-saude-resumo .det-indicador:nth-child(3) > strong {
-  color: #B47B19;
-}
-
-.det-saude-resumo .det-indicador:nth-child(4) {
-  border-top-color: #55946A;
-}
-
-.det-saude-resumo .det-indicador:nth-child(4) > strong {
-  color: #39764D;
-}
 
 /* ==========================================
    CARDS INFERIORES
@@ -523,14 +509,16 @@
 }
 
 .det-saude-inferior p {
-  color: #756456;
-  font-size: 12px;
+  color: #493528;
+  font-size: 15px;
   line-height: 1.6;
+  font-weight: 500;
 }
 
 .det-saude-inferior small {
-  color: #958477;
-  font-size: 11px;
+  color: #493528;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .det-indicador-futuro {
@@ -582,17 +570,18 @@
 .det-tabela th {
   padding: 12px;
   background: #F8F3ED;
-  color: #806C5B;
-  font-size: 11px;
+  color: #493528;
+  font-size: 15px;
   font-weight: 700;
   border-bottom: 1px solid #E9E0D6;
 }
 
 .det-tabela td {
   padding: 14px 12px;
-  color: #655347;
-  font-size: 12px;
+  color: #493528;
+  font-size: 14px;
   border-bottom: 1px solid #F0EAE3;
+  font-weight: 500;
 }
 
 .det-tabela tbody tr:hover {
@@ -628,7 +617,7 @@
   background: #C84E00;
   color: #FFFFFF;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   transition: 0.2s;
@@ -658,26 +647,25 @@
 
 .det-manutencao-item strong {
   color: #493528;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .det-manutencao-item p {
   margin: 6px 0;
-  color: #79695C;
-  font-size: 12px;
+  color: #493528;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .det-manutencao-item small {
-  color: #948477;
-  font-size: 11px;
+  color: #493528;
+  font-size: 14px;
 }
 
 .det-manutencao-status {
   padding: 6px 10px;
-  border-radius: 5px;
-  background: #F9E9DC;
   color: #A64B13;
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -705,13 +693,14 @@
 }
 
 .det-vida-util-grade span {
-  color: #958477;
-  font-size: 11px;
+  color: #493528;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .det-vida-util-grade strong {
   color: #493528;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 /* ==========================================
@@ -729,7 +718,7 @@
   padding: 30px;
   border: 1px solid #E9E0D6;
   border-radius: 10px;
-  background: #FFFFFF;
+  background: transparent;
   text-align: center;
 }
 
@@ -804,6 +793,13 @@
    SCORE DE SAÚDE - DETALHAMENTO DO CÁLCULO
    ========================================== */
 
+.det-score-grafico {
+  width: 240px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+
 .det-score-painel,
 .det-score-detalhamento {
   padding: 20px;
@@ -842,7 +838,7 @@
   color: #C84E00;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1px; 
 }
 
 .det-score-cabecalho h3,
@@ -851,6 +847,10 @@
   color: #493528;
   font-size: 17px;
   font-weight: 700;
+}
+
+.det-score-detalhamento-cabecalho > .det-score-total-registros {
+  font-size: 15px;
 }
 
 .det-score-cabecalho p,
@@ -867,25 +867,25 @@
   justify-content: center;
   padding: 7px 12px;
   border-radius: 20px;
-  background: #E5F1E7;
+  background: transparent;
   color: #39734A;
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .det-score--boa .det-score-classificacao {
-  background: #EEF1DF;
+  background: transparent;
   color: #65751D;
 }
 
 .det-score--atencao .det-score-classificacao {
-  background: #FFF0D9;
+  background: transparent;
   color: #A76A16;
 }
 
 .det-score--critica .det-score-classificacao {
-  background: #F4E5E2;
+  background: transparent;
   color: #A34D40;
 }
 
@@ -970,8 +970,9 @@
 
 .det-score-metrica span,
 .det-score-formula > span {
-  color: #8B7A6D;
-  font-size: 11px;
+  color: #493528;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .det-score-metrica strong {
@@ -1032,7 +1033,7 @@
 .det-score-detalhamento-cabecalho > span {
   padding: 5px 9px;
   border-radius: 20px;
-  background: #F8F3ED;
+  background: transparent;
   color: #806C5B;
   font-size: 10px;
   font-weight: 700;
@@ -1065,6 +1066,7 @@
   border-bottom: 1px solid #F0EAE3;
 }
 
+
 .det-score-item:last-child {
   border-bottom: none;
   padding-bottom: 2px;
@@ -1072,7 +1074,7 @@
 
 .det-score-item-principal {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 15px;
 }
@@ -1086,14 +1088,15 @@
 
 .det-score-item-principal > div strong {
   color: #493528;
-  font-size: 13px;
+  font-size: 15px;
   text-transform: capitalize;
 }
 
 .det-score-item-principal > div span,
 .det-score-item-rodape > span {
-  color: #958477;
-  font-size: 10px;
+  color: #493528;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .det-score-impacto {
@@ -1123,8 +1126,9 @@
 
 .det-score-item-rodape p {
   margin: 0;
-  color: #756456;
-  font-size: 11px;
+  color: #493528;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -1230,4 +1234,15 @@
   .det-score-regras-grade {
     grid-template-columns: 1fr;
   }
+}
+
+
+.det-saude-titulo-com-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.det-saude-titulo-com-info > h2 {
+  margin-block: 0;
 }

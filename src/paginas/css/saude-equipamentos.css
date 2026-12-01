@@ -33,4 +33,9 @@
 .grafico-exportar:hover {
   background: #FFF0E6;
 }
+.grafico-titulo-com-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 

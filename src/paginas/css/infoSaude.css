@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+
+.informacao-saude-dialogo {
+  box-sizing: border-box;
+  width: min(860px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  overflow-y: auto;
+  border: 1px solid #ede9e5;
+  border-radius: 16px;
+  background: #fff;
+  color: #493528;
+}
+
+.informacao-saude-dialogo::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.informacao-saude-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.informacao-saude-cabecalho h2 {
+  margin: 0;
+  font-size: 30px;
+  font-family: "Roboto Mono", monospace;
+}
+
+.det-saude-cabecalho .informacao-saude-dialogo p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.informacao-saude-dialogo p {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+
+.informacao-saude-dialogo p:last-child {
+  margin-bottom: 0;
+}
+
+.informacao-saude-botao {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+
+}
+
+.informacao-saude-botao:focus:not(:focus-visible) {
+  outline: none;
+}
