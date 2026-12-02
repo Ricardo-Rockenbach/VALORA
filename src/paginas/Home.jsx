@@ -226,7 +226,6 @@ const resumoManutencoes = useMemo(
           <div>
             <span className="home-sobretitulo">GESTÃO DE ATIVOS DE TI</span>
             <h2 className="dash-titulo">Painel Principal</h2>
-            <p>"Visão geral dos ativos e suas manutenções.".</p>
           </div>
           <Link to="/equipamentos" className="home-acao-principal">
             <Monitor size={18} />
@@ -328,7 +327,7 @@ const resumoManutencoes = useMemo(
 
                 {equipamentosOrdenados.length > 0 ? (
                   <div className="home-tabela-scroll">
-                    <table className="home-tabela">
+                    <table className="home-tabela home-tabela-equipamentos">
                       <thead>
                         <tr>
                           <th>Patrimônio</th>
@@ -384,7 +383,7 @@ const resumoManutencoes = useMemo(
 
                 {ultimasManutencoes.length > 0 ? (
                   <div className="home-tabela-scroll">
-                    <table className="home-tabela">
+                    <table className="home-tabela home-tabela-manutencoes">
                       <thead>
                         <tr>
                           <th>Equipamento</th>

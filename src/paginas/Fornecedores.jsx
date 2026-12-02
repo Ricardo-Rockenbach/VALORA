@@ -177,7 +177,7 @@ export default function Fornecedores() {
         </div>
 
         <div className="fn-tabela-caixa">
-          <table>
+          <table className="cadastro-fornecedores-tabela">
             <thead>
               <tr>
                 <th>ID</th>

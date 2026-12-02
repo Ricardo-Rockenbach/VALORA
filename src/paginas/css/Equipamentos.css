@@ -41,7 +41,7 @@ a.dash-ver-detalhes {
   background: var(--laranja);
   color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   position: relative;
@@ -275,6 +275,18 @@ a.eq-adicionar {
   color: #b3150a;
   font-weight: 700;
 }
+
+/* Valores das linhas, como patrimônio, equipamento, setor, tipo e marca */
+.cadastro-equipamentos-tabela tbody td {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Texto do status e de “Ver Detalhes” */
+.cadastro-equipamentos-tabela tbody td :is(span, strong, a, button) {
+  font-size: inherit;
+}
+
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 760px) {

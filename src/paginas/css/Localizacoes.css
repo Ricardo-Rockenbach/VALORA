@@ -54,7 +54,7 @@
   background: var(--laranja);
   color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   font-style: "Roboto Mono", monospace;
@@ -238,6 +238,15 @@ a.dash-ver-detalhes {
 
 .lc-salvar:hover {
   filter: brightness(1.08);
+}
+
+.cadastro-localizacoes-tabela tbody td {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cadastro-localizacoes-tabela tbody td :is(span, strong, a, button) {
+  font-size: inherit;
 }
 
 /* ---------- Responsivo ---------- */

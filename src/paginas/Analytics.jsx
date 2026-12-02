@@ -380,7 +380,7 @@ const manutencoesPorTipo = useMemo(
                 </div>
                 {equipamentosPrioritarios.length ? (
                   <div className="analytics-tabela-scroll">
-                    <table className="analytics-tabela">
+                    <table className="analytics-tabela analytics-card-fonte-maior ">
                       <thead><tr><th>Patrimônio</th><th>Equipamento</th><th>Setor</th><th>Saúde</th><th>Manutenções</th><th /></tr></thead>
                       <tbody>
                         {equipamentosPrioritarios.map((item) => (
@@ -399,13 +399,13 @@ const manutencoesPorTipo = useMemo(
                 ) : <div className="analytics-grafico-vazio">Nenhum equipamento encontrado.</div>}
               </article>
 
-              <article className="analytics-painel">
+              <article className="analytics-painel analytics-card-fonte-maior">
                 <div className="analytics-painel-cabecalho">
                   <div><h3>Manutenções recentes</h3></div>
                   <Link to="/manutencoes" className="analytics-link">Ver todas</Link>
                 </div>
                 {manutencoesRecentes.length ? (
-                  <div className="analytics-recentes-lista">
+                  <div className="analytics-recentes-lista ">
                     {manutencoesRecentes.map((item) => (
                       <div className="analytics-recente-item" key={item.id}>
                         <div className="analytics-recente-data">{formatarData(item.data)}</div>

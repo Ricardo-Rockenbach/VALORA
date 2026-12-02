@@ -706,8 +706,8 @@
 .home-tabela th {
   padding: 10px 9px;
   border-bottom: 1px solid #e9ded4;
-  color: #8a7665;
-  font-size: 0.68rem;
+  color: #4b2a14;
+  font-size: 15px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -716,6 +716,9 @@
   padding: 12px 9px;
   border-bottom: 1px solid #f0e9e3;
   vertical-align: middle;
+  font-size: 13.5px;
+  color: #5b4738;
+  font-weight: 500;
 }
 
 .home-tabela tbody tr:last-child td {
@@ -726,6 +729,7 @@
   color: #593316;
   font-weight: 700;
   white-space: nowrap;
+  font-size: 13.5px;
 }
 
 .home-tabela td small {
@@ -733,11 +737,35 @@
   max-width: 190px;
   margin-top: 3px;
   overflow: hidden;
-  color: #978779;
-  font-size: 0.68rem;
+  color: #593316;
+  font-size: 13.5px;
   font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Valores nas colunas Saúde, Manutenções e Status */
+.home-tabela-equipamentos tbody td:nth-child(3),
+.home-tabela-equipamentos tbody td:nth-child(4),
+.home-tabela-equipamentos tbody td:nth-child(5) {
+  font-size: 15px;
+}
+
+/* Indicadores coloridos de saúde e status */
+.home-tabela-equipamentos tbody td:nth-child(3) span,
+.home-tabela-equipamentos tbody td:nth-child(5) span {
+  font-size: inherit;
+}
+
+/* Setor e Data */
+.home-tabela-manutencoes tbody td:nth-child(2),
+.home-tabela-manutencoes tbody td:nth-child(3) {
+  font-size: 16px;
+}
+
+/* Status: “Aberta” e “Concluída” */
+.home-tabela-manutencoes tbody td:nth-child(4) .home-pill {
+  font-size: 16px;
 }
 
 .home-pill {
@@ -775,10 +803,11 @@
 
 .home-link-detalhes {
   color: #985019;
-  font-size: 0.73rem;
+  font-size: 15px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
+  
 }
 
 .home-vazio {
@@ -821,6 +850,8 @@
   background: #fff7f6;
   color: #9f3028;
 }
+
+
 
 @media (max-width: 1400px) {
   .home-kpis {

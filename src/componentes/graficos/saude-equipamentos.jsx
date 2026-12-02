@@ -117,7 +117,7 @@ export default function GraficoSaude({
                   y: y - 12,
                   text: faixa.nome,
                   fill: '#514438',
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: 600,
                   verticalAlign: 'middle'
                 }
@@ -131,7 +131,7 @@ export default function GraficoSaude({
                   y: y - 12,
                   text: String(quantidade),
                   fill: '#514438',
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: 700,
                   align: 'right',
                   verticalAlign: 'middle'
@@ -145,8 +145,8 @@ export default function GraficoSaude({
                   x: largura,
                   y: y - 12,
                   text: `${percentual}%`,
-                  fill: '#999087',
-                  fontSize: 12,
+                  fill: '#35251c',
+                  fontSize: 15,
                   align: 'right',
                   verticalAlign: 'middle'
                 }

@@ -39,7 +39,8 @@ export default function GraficoVolumeManutencoes({
       type: 'category',
       data: dados.map(item => item.label),
       axisLine: { show: false },
-      axisTick: { show: false }
+      axisTick: { show: false },
+      axisLabel: { fontSize: 16 }
     },
 
     yAxis: {
@@ -63,7 +64,8 @@ export default function GraficoVolumeManutencoes({
 
         label: {
           show: true,
-          position: 'top'
+          position: 'top',
+          fontSize: 18
         }
       }
     ]

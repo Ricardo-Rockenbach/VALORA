@@ -160,7 +160,7 @@ export default function Setores() {
         </div>
 
         <div className="st-tabela-caixa">
-          <table>
+          <table className="cadastro-setores-tabela">
             <thead>
               <tr>
                 <th>ID</th>

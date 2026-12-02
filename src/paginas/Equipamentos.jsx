@@ -245,7 +245,7 @@ const listaFiltrada = useMemo(() => {
         </section>
           {/* Tabela de Equipamentos */}
         <div className="eq-tabela-caixa">
-          <table>
+          <table className="cadastro-equipamentos-tabela">
             <thead>
               <tr>
                 <th>Patrimônio</th>

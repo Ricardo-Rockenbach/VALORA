@@ -181,7 +181,7 @@ export default function Localizacoes() {
         </div>
 
         <div className="lc-tabela-caixa">
-          <table>
+          <table className="cadastro-localizacoes-tabela">
             <thead>
               <tr>
                 <th>ID</th>

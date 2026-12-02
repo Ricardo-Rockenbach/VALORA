@@ -8,7 +8,7 @@
 
 .grafico-cabecalho h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   color: #514438;
 }
@@ -39,3 +39,14 @@
   gap: 4px;
 }
 
+.home-legenda-score > .home-legenda-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #514438;
+}
+
+.home-legenda-faixas > .home-legenda-item {
+  font-size: 15px;
+  font-weight: 600;
+  color: #514438;
+}

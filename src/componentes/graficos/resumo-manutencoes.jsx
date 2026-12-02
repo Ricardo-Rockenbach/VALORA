@@ -49,9 +49,9 @@ export default function GraficoResumoManutencoes({ dados }) {
 
         style: {
           text: 'Total de registros',
-          fontSize: 13,
+          fontSize: 20,
           fontWeight: 600,
-          fill: '#806D5D'
+          fill: '#35251c'
         }
       },
 
@@ -63,9 +63,9 @@ export default function GraficoResumoManutencoes({ dados }) {
 
         style: {
           text: String(dados.total),
-          fontSize: 28,
+          fontSize: 35,
           fontWeight: 700,
-          fill: '#603719'
+          fill: '#020100'
         }
       },
 
@@ -99,8 +99,9 @@ export default function GraficoResumoManutencoes({ dados }) {
 
             style: {
               text: item.nome,
-              fontSize: 13,
-              fill: '#806D5D'
+              fontSize: 15,
+              fontWeight: 600,
+              fill: '#35251c'
             }
           },
 
@@ -112,9 +113,9 @@ export default function GraficoResumoManutencoes({ dados }) {
 
             style: {
               text: String(item.quantidade),
-              fontSize: 14,
+              fontSize: 18,
               fontWeight: 700,
-              fill: '#514438'
+              fill: '#35251c'
             }
           }
 

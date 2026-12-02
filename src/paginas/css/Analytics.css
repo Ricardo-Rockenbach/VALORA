@@ -498,7 +498,7 @@
 .analytics-link {
   flex-shrink: 0;
   color: var(--analytics-primaria);
-  font-size: 0.76rem;
+  font-size: 15.5px;
   font-weight: 750;
   text-decoration: none;
 }
@@ -521,8 +521,8 @@
 .analytics-tabela th {
   padding: 10px 9px;
   border-bottom: 1px solid #e9ded6;
-  color: #927f73;
-  font-size: 0.68rem;
+  color: #57463c;
+  font-size: 13px;
   font-weight: 750;
 }
 
@@ -530,7 +530,8 @@
   padding: 12px 9px;
   border-bottom: 1px solid #f2ece7;
   color: #57463c;
-  font-size: 0.76rem;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .analytics-tabela tbody tr:last-child td { border-bottom: 0; }
@@ -541,7 +542,7 @@
   align-items: center;
   padding: 5px 8px;
   border-radius: 99px;
-  font-size: 0.68rem;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -560,8 +561,9 @@
 }
 
 .analytics-recente-data {
-  color: #89786d;
-  font-size: 0.7rem;
+  color: #59483e;
+  font-size: 12.5px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -575,15 +577,16 @@
 .analytics-recente-descricao strong {
   overflow: hidden;
   color: #59483e;
-  font-size: 0.77rem;
+  font-size: 15px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .analytics-recente-descricao span {
   overflow: hidden;
-  color: #998980;
-  font-size: 0.68rem;
+  color: #55514a;
+  font-size: 13px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -593,7 +596,7 @@
   align-items: center;
   padding: 5px 8px;
   border-radius: 99px;
-  font-size: 0.65rem;
+  font-size: 15px;
   font-weight: 750;
   white-space: nowrap;
 }
@@ -636,6 +639,11 @@
   font-size: 0.7rem;
   line-height: 1.55;
 }
+
+/* Cabeçalhos das colunas da tabela */
+
+
+
 
 
 /* Icones */
