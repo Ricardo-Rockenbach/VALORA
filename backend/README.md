@@ -1,26 +1,40 @@
-# Backend do VALORA
+# API do VALORA
 
-API REST em Node.js + Express, persistência PostgreSQL no Neon e acesso ao banco por Prisma ORM.
+A API recebe as operações do front-end, valida os dados básicos e grava as informações no PostgreSQL usando Prisma.
 
-## Pré-requisitos
+## Tecnologias
 
-- Node.js 20.19 ou superior (recomendado: Node.js 22 LTS).
-- npm instalado.
+- Node.js 20.19 ou superior.
+- Express 5.
+- Prisma ORM 6.
+- PostgreSQL no Neon.
 
-## 1. Criar o banco no Neon
+## 1. Configurar o banco
 
-1. Acesse https://console.neon.tech/ e crie um projeto PostgreSQL.
-2. Abra **Connect** e copie duas URLs do mesmo banco:
-   - **Pooled connection** (o hostname contém `-pooler`): vai em `DATABASE_URL`.
-   - **Direct connection** (sem `-pooler`): vai em `DIRECT_URL`.
-3. Copie `backend/.env.example` para `backend/.env` e substitua usuário, senha, endpoint e região pelas URLs fornecidas pelo Neon.
-4. Não envie essas URLs para o GitHub nem compartilhe as senhas em mensagens.
+Crie um projeto PostgreSQL no [Neon](https://console.neon.tech/) e copie as duas URLs de conexão do mesmo banco:
 
-O runtime utiliza a URL pooled via `@prisma/adapter-neon`; o Prisma CLI utiliza `DIRECT_URL` para migrações. Como estamos fixando Prisma ORM 6.19.3, as duas URLs são declaradas no `schema.prisma`.
+- **Pooled connection:** use em `DATABASE_URL`.
+- **Direct connection:** use em `DIRECT_URL`.
 
-## 2. Instalar e criar as tabelas
+Copie o arquivo de exemplo:
 
-No terminal, na pasta `backend`:
+```powershell
+Copy-Item .env.example .env
+```
+
+No Linux ou macOS:
+
+```bash
+cp .env.example .env
+```
+
+Edite `backend/.env` e substitua os valores de exemplo pelas URLs do seu banco. Não publique esse arquivo e não compartilhe as senhas.
+
+O arquivo também permite configurar `PORT` e `FRONTEND_URL`. Sem configuração, a API usa a porta `3000`; para desenvolvimento local, o endereço do front-end é `http://localhost:5173`.
+
+## 2. Instalar dependências e criar as tabelas
+
+Execute os comandos dentro da pasta `backend`:
 
 ```bash
 npm install
@@ -28,58 +42,83 @@ npm run db:generate
 npm run db:migrate
 ```
 
-A migração cria as seis tabelas: `equipamentos`, `setores`, `localizacoes`, `fornecedores`, `manutencoes` e `tarefas`.
+A estrutura do banco possui seis tabelas:
 
-## 3. Importar os dados da API fake
+- `equipamentos`
+- `setores`
+- `localizacoes`
+- `fornecedores`
+- `manutencoes`
+- `tarefas`
+
+## 3. Importar os dados iniciais
 
 ```bash
 npm run db:seed
 ```
 
-O seed usa `prisma/seed-data.json`, baseado no ZIP separado `VALORA-API-FAKE.zip`. Ele converte os IDs antigos para inteiros, preserva os relacionamentos e importa os registros iniciais.
+A carga inicial está no arquivo `prisma/seed-data.json`.
 
-**Atenção:** o seed apaga os registros existentes nessas seis tabelas antes de importar os dados. Rode-o somente no banco novo/vazio ou depois de fazer backup.
+**Atenção:** o seed apaga os dados existentes nessas seis tabelas e importa novamente os registros do arquivo. Execute somente em uma base nova ou depois de fazer backup.
 
 ## 4. Iniciar a API
-
-Ainda na pasta `backend`:
 
 ```bash
 npm run dev
 ```
 
-A API fica em `http://localhost:3000`. O teste de conexão com o banco fica em `http://localhost:3000/api/health`.
+A API fica disponível em `http://localhost:3000`.
 
-## 5. Iniciar o frontend
+Para verificar se a API consegue acessar o banco, abra:
 
-Em outro terminal, na raiz do projeto VALORA:
+```text
+http://localhost:3000/api/health
+```
+
+Uma resposta com `status: ok` indica que a consulta de verificação foi executada.
+
+## 5. Iniciar o front-end
+
+Em outro terminal, volte para a pasta principal do projeto:
 
 ```bash
+cd ..
 npm install
 npm run dev
 ```
 
-O frontend continua usando `VITE_API_URL` (padrão `http://localhost:3000`), então os arquivos existentes em `src/servicos` continuam consumindo os mesmos endpoints.
+O front-end usa `VITE_API_URL`. Quando essa variável não está definida, chama `http://localhost:3000`.
 
 ## Endpoints
 
-| Método | Endpoint | Ação |
+Os mesmos métodos estão disponíveis para os recursos listados abaixo.
+
+| Método | Caminho | Ação |
 |---|---|---|
-| GET | `/equipamentos` | Listar equipamentos |
-| GET | `/equipamentos/:id` | Buscar equipamento |
-| POST | `/equipamentos` | Cadastrar equipamento |
-| PATCH / PUT | `/equipamentos/:id` | Atualizar equipamento |
-| DELETE | `/equipamentos/:id` | Excluir equipamento |
+| GET | `/equipamentos` | Lista os equipamentos. |
+| GET | `/equipamentos/:id` | Consulta um equipamento. |
+| POST | `/equipamentos` | Cadastra um equipamento. |
+| PATCH / PUT | `/equipamentos/:id` | Atualiza os dados do equipamento. |
+| DELETE | `/equipamentos/:id` | Exclui um equipamento, respeitando os vínculos. |
 
-O mesmo CRUD está disponível para `/setores`, `/localizacoes`, `/fornecedores`, `/manutencoes` e `/tarefas`. O filtro `GET /tarefas?manutencaoId=1` continua disponível.
+O CRUD também está disponível para `/setores`, `/localizacoes`, `/fornecedores`, `/manutencoes` e `/tarefas`.
 
-## Comandos úteis
+Para listar tarefas de uma manutenção específica:
 
-```bash
-npm run db:studio   # Interface visual do banco
-npm run db:deploy   # Aplicar migrações já criadas em produção
+```text
+GET /tarefas?manutencaoId=1
 ```
 
-## Observação sobre autenticação
+## Comandos do banco
 
-A tela de login do frontend ainda é demonstrativa e aceita qualquer usuário/senha preenchidos. O JSON original não possui uma coleção de usuários, então esta migração não cria autenticação fictícia nem armazena senhas sem um fluxo de segurança definido. Antes de publicar o sistema para uso real, será necessário implementar autenticação (hash de senha, sessão/token e proteção das rotas).
+| Comando | Ação |
+|---|---|
+| `npm run db:generate` | Gera o Prisma Client. |
+| `npm run db:migrate` | Executa migrações no ambiente de desenvolvimento. |
+| `npm run db:deploy` | Aplica migrações já criadas. |
+| `npm run db:seed` | Recarrega os dados iniciais. |
+| `npm run db:studio` | Abre o Prisma Studio. |
+
+## Observação sobre o login
+
+A tela de login do front-end é apenas demonstrativa. Ela valida se os campos foram preenchidos, mas não consulta usuários nem senhas no banco. A API também não possui autenticação ou controle de acesso nesta versão. Antes de usar o sistema em produção, será necessário implementar esse controle e proteger as rotas.

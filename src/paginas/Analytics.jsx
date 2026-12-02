@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Monitor, HeartPulse, Wrench, TriangleAlert } from 'lucide-react'
+import { Monitor, HeartPulse, Wrench, TriangleAlert, FileSpreadsheet } from 'lucide-react'
 
 import Sidebar from '../componentes/sidebar'
 
@@ -24,6 +24,7 @@ import { listarManutencoes } from '../servicos/manutencaoServico'
 
 
 import { calcularSaudeEquipamento } from '../servicos/pontuacaoServico'
+import { exportarParaBI } from '../servicos/exportarServico'
 
 import './css/Home.css'
 import './css/Analytics.css'
@@ -258,6 +259,100 @@ const manutencoesPorTipo = useMemo(
         ? 'Últimos 90 dias'
         : 'Últimos 6 meses'
 
+  function exportarDadosBI() {
+    const dadosEquipamentos = equipamentosFiltrados.map((item) => ({
+      id: item.id,
+      patrimonio: item.patrimonio || '',
+      nome: item.nome || '',
+      tipo: item.tipo || item.categoria || '',
+      marca: item.marca || '',
+      modelo: item.modelo || '',
+      numero_serie: item.numeroSerie || '',
+      setor_id: item.setorId ?? '',
+      setor_nome: item.setorNome,
+      localizacao_id: item.localizacaoId ?? '',
+      fornecedor_id: item.fornecedorId ?? '',
+      status: item.status || '',
+      pontuacao_saude: item.saude.pontuacao,
+      classificacao_saude: item.saude.classificacao,
+      total_manutencoes: item.quantidadeManutencoes,
+    }))
+
+    const dadosManutencoes = manutencoesPeriodo.map((item) => {
+      const equipamento = equipamentos.find((ativo) => String(ativo.id) === String(item.equipamentoId))
+      const setor = setores.find((registro) => String(registro.id) === String(equipamento?.setorId))
+
+      return {
+        id: item.id,
+        equipamento_id: item.equipamentoId,
+        patrimonio: equipamento?.patrimonio || '',
+        equipamento_nome: equipamento?.nome || '',
+        setor_id: equipamento?.setorId ?? '',
+        setor_nome: setor?.nome || 'Sem setor',
+        tipo_manutencao: item.tipoManutencao || '',
+        prioridade: item.prioridade || '',
+        status: item.status || '',
+        data: item.data ? String(item.data).slice(0, 10) : '',
+        descricao_problema: item.descricaoProblema || '',
+        solicitante: item.solicitante || '',
+        observacao: item.observacao || '',
+      }
+    })
+
+    const dadosSetores = setores
+      .filter((setor) => setorFiltro === 'todos' || String(setor.id) === setorFiltro)
+      .map((setor) => {
+        const ativosDoSetor = equipamentosFiltrados.filter((item) => String(item.setorId) === String(setor.id))
+        const somaSaude = ativosDoSetor.reduce((total, item) => total + item.saude.pontuacao, 0)
+
+        return {
+          id: setor.id,
+          nome: setor.nome,
+          descricao: setor.descricao || '',
+          status: setor.status || '',
+          quantidade_equipamentos: ativosDoSetor.length,
+          saude_media: ativosDoSetor.length ? Math.round(somaSaude / ativosDoSetor.length) : 0,
+        }
+      })
+
+    const dadosIndicadores = [
+      { indicador: 'equipamentos_analisados', valor: resumo.totalEquipamentos, unidade: 'equipamentos' },
+      { indicador: 'saude_media', valor: resumo.saudeMedia, unidade: 'pontos' },
+      { indicador: 'equipamentos_em_atencao', valor: resumo.emAtencao, unidade: 'equipamentos' },
+      { indicador: 'equipamentos_criticos', valor: resumo.criticos, unidade: 'equipamentos' },
+      { indicador: 'manutencoes_no_periodo', valor: resumo.totalManutencoes, unidade: 'manutencoes' },
+      { indicador: 'manutencoes_abertas', valor: resumo.abertas, unidade: 'manutencoes' },
+      { indicador: 'manutencoes_em_andamento', valor: resumo.emAndamento, unidade: 'manutencoes' },
+      { indicador: 'manutencoes_concluidas', valor: resumo.concluidas, unidade: 'manutencoes' },
+      ...distribuicaoSaude.flatMap((item) => {
+        const chave = normalizar(item.nome).replace(/\s+/g, '_')
+        return [
+          { indicador: `saude_${chave}`, valor: item.quantidade, unidade: 'equipamentos' },
+          { indicador: `saude_${chave}_percentual`, valor: item.percentual, unidade: '%' },
+        ]
+      }),
+    ]
+
+    const setorSelecionado = setores.find((item) => String(item.id) === setorFiltro)
+    const categoriaSelecionada = categoriaFiltro === 'todas' ? 'Todas as categorias' : categoriaFiltro
+    const dadosFiltros = [
+      { filtro: 'periodo_manutencoes', valor: periodoLegenda },
+      { filtro: 'setor', valor: setorSelecionado?.nome || 'Todos os setores' },
+      { filtro: 'categoria', valor: categoriaSelecionada },
+      { filtro: 'data_exportacao', valor: new Date().toLocaleString('pt-BR') },
+    ]
+
+    const agora = new Date()
+    const dataArquivo = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`
+    exportarParaBI({
+      equipamentos: dadosEquipamentos,
+      manutencoes: dadosManutencoes,
+      setores: dadosSetores,
+      indicadores: dadosIndicadores,
+      filtros: dadosFiltros,
+    }, `VALORA_Exportacao_BI_${dataArquivo}`)
+  }
+
   return (
     <div className="dash">
       <Sidebar ativo="Analytics" />
@@ -266,12 +361,24 @@ const manutencoesPorTipo = useMemo(
         <header className="analytics-cabecalho">
           <div>
             <h2 className="dash-titulo">Analytics</h2>
-            <p>Analise a saúde dos ativos e o comportamento das manutenções cadastradas.</p>
+            <p>Consulte a situação dos equipamentos e acompanhe as manutenções registradas.</p>
           </div>
-          <Link to="/equipamentos" className="analytics-acao">
-            <Monitor size={18} strokeWidth={1.8} />
-            Consultar equipamentos
-          </Link>
+          <div className="analytics-cabecalho-acoes">
+            <button
+              type="button"
+              className="analytics-acao"
+              onClick={exportarDadosBI}
+              disabled={carregando || Boolean(erro)}
+              title="Baixar uma planilha com os dados e indicadores exibidos nesta análise"
+            >
+              <FileSpreadsheet size={18} strokeWidth={1.8} />
+              Exportar para BI
+            </button>
+            <Link to="/equipamentos" className="analytics-acao analytics-acao--secundaria">
+              <Monitor size={18} strokeWidth={1.8} />
+              Consultar equipamentos
+            </Link>
+          </div>
         </header>
 
         <section className="analytics-filtros" aria-label="Filtros dos indicadores">

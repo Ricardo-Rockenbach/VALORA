@@ -1,59 +1,77 @@
 # VALORA
 
-Sistema de gestão e acompanhamento da saúde de equipamentos, desenvolvido como projeto da disciplina **Gestão Ágil de Projetos**.
+Sistema para organizar equipamentos de TI, registrar manutenções e acompanhar a situação dos ativos.
 
-O VALORA reúne informações dos ativos em um só lugar, permitindo consultar equipamentos, acompanhar indicadores e registrar manutenções.
+O projeto foi desenvolvido para a disciplina **Gestão Ágil de Projetos**. A ideia é reunir em um só lugar os dados dos equipamentos e o histórico de intervenções, facilitando consultas e análises pela equipe de TI.
 
-## Objetivo
+## O que o sistema faz
 
-Facilitar o acompanhamento do estado dos equipamentos e do histórico de intervenções, apoiando uma gestão mais organizada e baseada em indicadores.
-
-## Funcionalidades do MVP
-
-- Dashboard com visão geral dos equipamentos e indicadores.
-- Consulta e listagem de equipamentos.
-- Visualização dos detalhes de cada ativo.
-- Pontuação de saúde do equipamento.
-- Histórico de manutenções.
-- Registro de novas manutenções e intervenções.
-- Atualização dos indicadores conforme as regras do MVP.
+- Cadastra equipamentos, setores, localizações e fornecedores.
+- Permite consultar e editar os dados dos equipamentos.
+- Registra manutenções e tarefas relacionadas.
+- Mantém o histórico de intervenções de cada equipamento.
+- Calcula a Saúde do Equipamento com base no histórico de manutenções.
+- Exibe indicadores de saúde, manutenções e resultados por setor.
+- Exporta dados da tela Analytics em uma planilha Excel com abas separadas para uso em ferramentas de BI.
 
 ## Tecnologias
 
-- React
-- Vite
-- React Router
-- CSS
-- Node.js + Express — API REST
-- PostgreSQL no Neon — banco de dados
-- Prisma ORM — modelagem e acesso aos dados
+**Front-end:** React, Vite, React Router, CSS, ECharts e SheetJS (XLSX).
+
+**Back-end:** Node.js, Express, Prisma ORM e PostgreSQL hospedado no Neon.
 
 ## Como executar
 
 ### Pré-requisitos
 
-- Node.js 20.19 ou superior e npm instalados.
-- Git instalado.
+- Node.js 20.19 ou superior.
+- npm.
+- Git.
+- Uma base PostgreSQL no Neon.
 
-### 1. Clonar o repositório
+### 1. Baixar o projeto
 
 ```bash
 git clone https://github.com/Ricardo-Rockenbach/VALORA.git
 cd VALORA
 ```
 
-### 2. Instalar as dependências
+### 2. Instalar as dependências do front-end
+
+Na pasta principal do projeto:
 
 ```bash
 npm install
 ```
 
-### 3. Configurar o banco Neon e iniciar a API
+### 3. Configurar o banco e iniciar a API
 
-Crie um projeto PostgreSQL no [Neon](https://console.neon.tech/), copie a URL pooled para `DATABASE_URL` e a URL direta para `DIRECT_URL` no arquivo `backend/.env` (use `backend/.env.example` como modelo). Em seguida, execute:
+Entre na pasta `backend` e crie o arquivo `.env` a partir do modelo:
 
 ```bash
 cd backend
+```
+
+No Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+No Linux ou macOS:
+
+```bash
+cp .env.example .env
+```
+
+Edite o arquivo `backend/.env` com as duas URLs do mesmo banco Neon:
+
+- `DATABASE_URL`: conexão pooled, usada pela aplicação.
+- `DIRECT_URL`: conexão direta, usada pelo Prisma nas migrações.
+
+Depois, execute:
+
+```bash
 npm install
 npm run db:generate
 npm run db:migrate
@@ -61,56 +79,65 @@ npm run db:seed
 npm run dev
 ```
 
-O `db:seed` importa os dados iniciais da API fake e deve ser executado somente em banco novo/vazio. Para detalhes, consulte `backend/README.md`.
+A API ficará disponível em `http://localhost:3000`. O endereço `http://localhost:3000/api/health` permite conferir a conexão com o banco.
 
-A API ficará disponível em:
+**Atenção:** o comando `npm run db:seed` apaga os registros existentes nas seis tabelas antes de importar a carga inicial. Use-o somente em uma base nova ou depois de fazer backup.
 
-```text
-http://localhost:3000
-```
+Mais detalhes estão em [`backend/README.md`](backend/README.md).
 
-### 4. Iniciar a aplicação
+### 4. Iniciar o front-end
 
-Em outro terminal, dentro da pasta do projeto:
+Com a API em execução, abra outro terminal na pasta principal do projeto e execute:
 
 ```bash
 npm run dev
 ```
 
-O Vite exibirá o endereço local da aplicação — normalmente:
+O Vite informará o endereço local, normalmente `http://localhost:5173`.
 
-```text
-http://localhost:5173
-```
+Por padrão, o front-end chama a API em `http://localhost:3000`. Para usar outro endereço, configure `VITE_API_URL` no ambiente do Vite.
 
-## Scripts disponíveis
+## Comandos disponíveis
 
-| Comando | Descrição |
+| Comando | Para que serve |
 |---|---|
-| `npm run dev` | Inicia o ambiente de desenvolvimento |
-| `npm run server` | Inicia a API Express (com dependências do backend instaladas) |
-| `npm run server:fake` | Inicia a API antiga com JSON Server para testes temporários |
-| `npm run build` | Gera a versão de produção |
-| `npm run preview` | Executa uma prévia da build |
-| `npm run lint` | Executa a análise estática do código |
+| `npm run dev` | Inicia o front-end em modo de desenvolvimento. |
+| `npm run server` | Inicia a API Express. |
+| `npm run build` | Gera os arquivos para publicação. |
+| `npm run preview` | Abre uma prévia da versão gerada. |
+| `npm run lint` | Analisa o código com Oxlint. |
 
-## Estrutura do projeto
+Os comandos da API relacionados ao banco devem ser executados dentro da pasta `backend`:
+
+| Comando | Para que serve |
+|---|---|
+| `npm run db:generate` | Gera o Prisma Client. |
+| `npm run db:migrate` | Aplica as migrações durante o desenvolvimento. |
+| `npm run db:deploy` | Aplica as migrações já criadas. |
+| `npm run db:seed` | Importa os dados iniciais. |
+| `npm run db:studio` | Abre a interface do Prisma Studio. |
+
+## Organização das pastas
 
 ```text
 VALORA/
-├── backend/           # API Express, Prisma, schema e seed do Neon
-├── VALORA-API-FAKE/   # Backup da API fake / dados originais
-├── public/            # Arquivos públicos
-├── src/               # Código da aplicação React
-├── index.html
-├── package.json
-└── vite.config.js
+├── backend/
+│   ├── prisma/       # Modelo, migrações e carga inicial
+│   └── src/          # API Express e conexão com o banco
+├── public/           # Arquivos públicos
+└── src/
+    ├── componentes/  # Elementos reutilizados e gráficos
+    ├── paginas/      # Telas do sistema
+    └── servicos/     # API, indicadores, Score e exportações
 ```
 
-## Status
+## Observações da versão atual
 
-Projeto acadêmico em desenvolvimento. O escopo atual está concentrado na entrega do MVP e na demonstração do fluxo principal de gestão dos equipamentos.
+- A tela de login é demonstrativa. O sistema ainda não possui autenticação real nem proteção das rotas.
+- O Score de Saúde é calculado no front-end a partir de todo o histórico de manutenções do equipamento. É um indicador baseado nos registros, não uma leitura de sensores ou um diagnóstico automático do hardware. A pontuação não é gravada no banco.
+- O filtro de período da tela Analytics afeta os indicadores e a lista de manutenções exportada. O Score continua considerando o histórico completo do equipamento.
+- A exportação para BI gera um arquivo `.xlsx` com abas de equipamentos, manutenções, setores, indicadores e filtros. Ela prepara os dados para importação; a conexão direta com o MyBI ainda depende de confirmar os formatos e opções disponíveis nessa ferramenta.
 
 ## Equipe
 
-Projeto desenvolvido para a disciplina **Gestão Ágil de Projetos**.
+Projeto acadêmico desenvolvido para a disciplina **Gestão Ágil de Projetos**, em 2026.

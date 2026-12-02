@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import './css/Login.css'
 
 // Os três destaques do painel esquerdo.
@@ -107,7 +107,7 @@ export default function Login() {
         {/* ---------- Painel esquerdo ---------- */}
         <section className="lg-apresentacao">
           <h1 className="lg-logo">VALORA</h1>
-          <p className="lg-slogan">Gestão inteligente de ativos de TI.</p>
+          <p className="lg-slogan">Controle de equipamentos e manutenções em um só lugar.</p>
 
           <ul className="lg-destaques">
             {destaques.map((d) => (
@@ -129,7 +129,7 @@ export default function Login() {
           <span className="lg-avatar">
             <Icone nome="usuario" tamanho={52} />
           </span>
-          <h2>Bem Vindo</h2>
+          <h2>Bem-vindo</h2>
 
           <form onSubmit={entrar} noValidate>
             <label className="lg-campo">
@@ -176,9 +176,9 @@ export default function Login() {
                 <span>Lembrar-me</span>
               </label>
 
-              <Link to="/recuperar-senha" className="lg-esqueceu">
-                Esqueceu sua Senha?
-              </Link>
+              <span className="lg-esqueceu">
+                Acesso demonstrativo
+              </span>
             </div>
 
             {erro && (
@@ -191,10 +191,6 @@ export default function Login() {
               Entrar
             </button>
           </form>
-
-          <Link to="/cadastro" className="lg-cadastrese">
-            Cadastre-se
-          </Link>
 
           <div className="lg-rodape" aria-hidden="true">
             <span>VALORA</span>

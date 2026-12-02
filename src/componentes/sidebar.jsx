@@ -59,7 +59,7 @@ const IconeSeta = () => (
   </Svg>
 )
 
-export default function Sidebar({ ativo, abertoInicial = null, nomeUsuario = 'Pablo' }) {
+export default function Sidebar({ ativo, abertoInicial = null, nomeUsuario = 'usuário' }) {
   const [aberto, setAberto] = useState(abertoInicial)
 
   return (
